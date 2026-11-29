@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import Button from "@/components/ui/Button";
 import { HOMEPAGE_COPY } from "@/data/copydeck";
-import HeroCommandBackground from "@/components/sections/HeroCommandBackground";
 
 export default function Hero() {
   const { h1, subheading, primaryCta, secondaryCta } = HOMEPAGE_COPY.hero;
@@ -94,37 +94,55 @@ export default function Hero() {
             className="hero-corner-tick pointer-events-none absolute bottom-0 right-0 z-20 w-3 h-3 sm:w-4 sm:h-4 bg-[#001B9B] border border-white/40 rounded-[3px] translate-x-1/2 translate-y-1/2"
           />
 
-          {/* Solid Logo-Blue Canvas + Dashed Grid + Hover-Animated Soft Orange Staircase */}
-          <HeroCommandBackground />
+          {/* Right-aligned desktop artwork; hidden on mobile to protect the text layout */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[46%] overflow-hidden lg:block"
+          >
+            <Image
+              src="/hero-img-selected.png"
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 46vw, 0px"
+              className="object-cover object-[right_26%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#001B9B]/55 via-[#001B9B]/15 to-transparent" />
+          </div>
 
           {/* Centered mobile hero content, returning to the desktop left alignment */}
-          <div className="relative z-10 pointer-events-none w-full h-full flex flex-col justify-center lg:w-[62%] px-5 sm:px-9 lg:px-12 py-7 sm:py-12 lg:py-0">
+          <div className="relative z-10 pointer-events-none w-full h-full flex flex-col justify-center lg:w-[56%] px-5 sm:px-9 lg:px-12 py-7 sm:py-12 lg:py-0">
             <div className="w-full max-w-[720px] mx-auto space-y-5 sm:space-y-5 pointer-events-auto text-center lg:mx-0 lg:text-left">
               <h1
                 aria-label={h1}
-                className="font-heading font-normal text-[1.95rem] sm:text-[2.7rem] lg:text-[3.25rem] xl:text-[3.6rem] leading-[1.16] tracking-[-0.025em] text-white text-center lg:text-left text-balance"
+                className="font-heading font-normal text-[1.25rem] sm:text-[2.7rem] lg:text-[3.25rem] xl:text-[3.6rem] leading-[1.16] tracking-[-0.025em] text-white text-center lg:text-left text-balance"
               >
-                {["Technology", "That", "Moves"].map((word) => (
-                  <span
-                    key={word}
-                    className="inline-block overflow-hidden align-bottom pb-[0.06em] mr-[0.26em] last:mr-0"
-                  >
-                    <span className="hero-word inline-block will-change-transform">
-                      {word}
+                <span className="inline-block whitespace-nowrap sm:contents">
+                  {["Technology", "That", "Moves"].map((word) => (
+                    <span
+                      key={word}
+                      className="inline-block overflow-hidden align-bottom pb-[0.06em] mr-[0.26em] last:mr-0"
+                    >
+                      <span className="hero-word inline-block will-change-transform">
+                        {word}
+                      </span>
                     </span>
-                  </span>
-                ))}
-                <br className="hidden sm:inline" />{" "}
-                {["Enterprises", "Forward."].map((word) => (
-                  <span
-                    key={word}
-                    className="inline-block overflow-hidden align-bottom pb-[0.06em] mr-[0.26em] last:mr-0 italic text-white"
-                  >
-                    <span className="hero-word inline-block will-change-transform">
-                      {word}
+                  ))}
+                </span>
+                <br className="sm:hidden" />
+                <br className="hidden sm:inline" />
+                <span className="inline-block whitespace-nowrap sm:contents">
+                  {["Enterprises", "Forward."].map((word) => (
+                    <span
+                      key={word}
+                      className="inline-block overflow-hidden align-bottom pb-[0.06em] mr-[0.26em] last:mr-0 italic text-white"
+                    >
+                      <span className="hero-word inline-block will-change-transform">
+                        {word}
+                      </span>
                     </span>
-                  </span>
-                ))}
+                  ))}
+                </span>
               </h1>
 
               {/* Action Buttons Fit Cleanly on Both Mobile and Desktop */}

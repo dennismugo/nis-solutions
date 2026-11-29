@@ -571,8 +571,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* 3. Full-Width Interactive Miguel-Recio-Style Bottom Wordmark Band */}
-        <div className="ns-container-large overflow-hidden pt-10 sm:pt-14 pb-2">
+        {/* 3. Full-width bottom wordmark band */}
+        <div className="w-full overflow-hidden border-t border-white/5 px-[2.5vw] pt-10 sm:pt-14 pb-2">
           <FooterWordmark text="NILE ICT" />
         </div>
       </div>
