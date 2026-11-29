@@ -902,18 +902,6 @@
         fill: #fdfdfd;
       }
 
-      .hero-ball {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: hero-ball-spin 18s linear infinite;
-      }
-
-      @keyframes hero-ball-spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
     </style>
     <radialGradient id="_ÂÁ_Ï_ÌÌ_È_ËÂÌÚ_162" data-name="¡ÂÁ˚ÏˇÌÌ˚È „‡‰ËÂÌÚ 162" cx="-1288.06" cy="197.88" fx="-1288.06" fy="197.88" r="42.98" gradientTransform="translate(-1186.64) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#f3f3ff"/>
@@ -1253,7 +1241,18 @@
           <path class="cls-47" d="M260.64,118.2s-.05.06-.12.06c-.07,0-.12-.03-.12-.06,0-.03.05-.06.12-.06s.12.03.12.06Z"/>
         </g>
       </g>
-      <circle class="cls-48 hero-ball" cx="253.75" cy="86.84" r="32.5" transform="translate(-1.1 170.39) rotate(-37.04)"/>
+      <g>
+        <animateTransform
+          attributeName="transform"
+          attributeType="XML"
+          type="rotate"
+          from="0 253.75 86.84"
+          to="360 253.75 86.84"
+          dur="18s"
+          repeatCount="indefinite"
+        />
+        <circle class="cls-48" cx="253.75" cy="86.84" r="32.5" transform="translate(-1.1 170.39) rotate(-37.04)"/>
+      </g>
       <polygon class="cls-55" points="124.94 282.87 124.49 156.73 102.04 143.4 124.8 156.18 147.56 143.4 125.12 156.71 124.94 282.87"/>
       <polygon class="cls-54" points="102.18 297.2 101.73 244.26 79.28 230.94 102.04 243.71 124.8 230.94 102.36 244.25 102.18 297.2"/>
       <path class="cls-41" d="M380.66,80.33l-14.49,12.42,6.21,3.66-.17,20.82-.02,2.8c-.11,13.39-9.65,29.6-21.3,36.2l-12.01,6.92-20.11,11.46v19.1l36.33-21.01,12.01-6.92c11.65-6.6,21.19-22.81,21.3-36.2l.02-2.8.17-20.82,6.21,3.66-14.15-29.27Z"/>
