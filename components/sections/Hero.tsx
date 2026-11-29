@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import Button from "@/components/ui/Button";
 import { HOMEPAGE_COPY } from "@/data/copydeck";
@@ -99,14 +98,12 @@ export default function Hero() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[46%] overflow-hidden lg:block"
           >
-            <Image
-              src="/hero-artwork.svg"
-              alt=""
-              fill
-              unoptimized
-              priority
-              sizes="(min-width: 1024px) 46vw, 0px"
-              className="object-cover object-[right_26%]"
+            <object
+              data="/hero-artwork.svg"
+              type="image/svg+xml"
+              aria-hidden="true"
+              tabIndex={-1}
+              className="h-full w-full"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#001B9B]/55 via-[#001B9B]/15 to-transparent" />
           </div>
