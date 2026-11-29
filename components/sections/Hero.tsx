@@ -100,9 +100,10 @@ export default function Hero() {
             className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[46%] overflow-hidden lg:block"
           >
             <Image
-              src="/hero-img-selected.png"
+              src="/hero-artwork.svg"
               alt=""
               fill
+              unoptimized
               priority
               sizes="(min-width: 1024px) 46vw, 0px"
               className="object-cover object-[right_26%]"
